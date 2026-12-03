@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techfami App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/frame.css">
+<link rel="icon" href="core/logo.png">
+</head>
+<body>
+<!--
+  TECHFAMI DEMO FRAME — this file stays the same for every client.
+  Pick a client with ?client=folderName  (example: index.html?client=shopease)
+  Client screens live in clients/<folderName>/app.js
+-->
+<main class="stage">
+
+  <!-- ============ LEFT: Techfami branding (info from techfami.com) ============ -->
+  <section class="side left">
+    <div class="logo">
+      <div class="logo-mark"><img src="core/logo.png" alt="Techfami logo"></div>
+      <div>
+        <div class="logo-name">Tech<span>fami</span></div>
+        <div class="logo-sub">Websites · Apps · AI · SaaS</div>
+      </div>
+    </div>
+    <h1 class="headline">Your idea, as a <em>free demo</em>.</h1>
+    <p class="lead">Techfami builds websites, mobile apps, AI chatbots and SaaS products. You see your idea working first, and pay only after you approve it.</p>
+    <div class="feat">
+      <div class="feat-item">
+        <div class="feat-ic">1</div>
+        <div><b>You tell us your idea</b><small>Share it in your own words. A message or a short call is enough.</small></div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-ic">2</div>
+        <div><b>We create your demo <span class="free">Free</span></b><small>Our team builds a demo of your idea, like this one, and shows it to you.</small></div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-ic">3</div>
+        <div><b>You confirm, we build</b><small>Happy with it? We build it properly, launch it and support you after.</small></div>
+      </div>
+    </div>
+    <ul class="ticks"><li>Free demo</li><li>No payment upfront</li><li>Support after launch</li></ul>
+    <div class="contact">
+      <a class="chip primary" href="https://www.techfami.com" target="_blank" rel="noopener">techfami.com</a>
+      <a class="chip" href="https://wa.me/919930870979" target="_blank" rel="noopener">WhatsApp +91 99308 70979</a>
+      <a class="chip" href="mailto:info@techfami.com">info@techfami.com</a>
+    </div>
+  </section>
+
+  <!-- ============ CENTER: iPhone (filled by core/frame.js) ============ -->
+  <section class="phone-wrap">
+    <div class="iphone" id="iphone">
+      <div class="screen" id="screen">
+        <div class="island" id="island"></div>
+        <div class="statusbar" id="statusbar">
+          <span id="clock">9:41</span>
+          <span class="sb-icons">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 008 .7 10.2 10.2 0 00.8 3.6L2 4.9a8.4 8.4 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 008 4.3a6.7 6.7 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.6l2.1-2.2a3 3 0 00-4.2 0z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="toast" id="toast"></div>
+        <div id="pages"></div>
+        <nav class="tabbar hide" id="tabbar"></nav>
+        <div class="home-ind" id="homeInd"></div>
+      </div>
+    </div>
+    <div class="caption"><span>👆 Tap the phone to explore</span><button class="chip" id="restart">↺ Restart demo</button></div>
+  </section>
+
+</main>
+
+<script src="clients/clients.js"></script>
+<script src="core/frame.js"></script>
+<script>
+  // Which client to show: index.html?client=shopease  (defaults to the first one in clients/clients.js)
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = new URLSearchParams(location.search).get('client') || (window.TF_CLIENTS || [])[0]?.id || '_template';
+    TF.load(id);
+  });
+</script>
+</body>
+</html>
