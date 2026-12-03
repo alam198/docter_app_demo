@@ -72,6 +72,18 @@ git add . && git commit -m "Add FoodHub client demo"
 git push -u origin client/foodhub
 ```
 
+## Nova Aesthetic Clinic demo (clients/nova), opens by default
+
+Same screens and design as CareClinic (below), filled with information from https://www.novaaestheticclinics.com/:
+logo (`clients/nova/logo.png`), clinic name, Kurla area, phone numbers, their doctors and **57 services** in their website's
+categories (Skin care, Hair, Facials, Laser, Weight, Specialist, Surgery, Dental, Physio, Homeopathy).
+- **Patient:** the speciality pills filter services and doctors on Home; "See all" opens **Our services** (search across all
+  categories) → service detail (duration, price, doctor, related program) → **Book appointment** with that service filled in.
+- **Admin:** Dashboard → **Services** (also in Settings): live services and bookings count, filter by category, search,
+  edit price / time / doctor / description, hide or show to patients, **+** to add a new service.
+Prices, the three doctors marked "(sample)" and the patients are demo data: edit `SERVICES` and `DOCTORS` at the top of
+`clients/nova/app.js`. Open the old demo with `index.html?client=clinic`.
+
 ## CareClinic demo (clients/clinic)
 
 Clinic appointment app with two roles that share the same data:
